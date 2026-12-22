@@ -1,0 +1,19 @@
+{
+  "name": "whatsapp-crm-backend",
+  "version": "1.0.0",
+  "description": "باك-إند نظام ماستر واتساب — ربط رسمي بـ WhatsApp Cloud API (رسائل، قوالب، حملات، Webhook)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/migrate.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.10.0"
+  }
+}
