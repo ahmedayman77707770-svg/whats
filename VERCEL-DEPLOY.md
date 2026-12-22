@@ -46,7 +46,7 @@ npm run dev    # ثم افتح http://localhost:4000/api/health
 3. فعّل `messages` و `message_template_status_update`.
 
 ### 6) Cron للحملات المجدولة
-Vercel Cron مضبوط في `vercel.json` على `/api/cron` كل دقيقة. تأكد من تفعيله في: Vercel ← Settings ← **Cron Jobs**.
+على خطة Hobby، Vercel Cron مضبوط في `vercel.json` لتشغيل `/api/cron` مرة يوميًا عند 00:00 UTC. الحملات المجدولة قد تتأخر حتى موعد التشغيل اليومي التالي؛ التشغيل كل دقيقة يتطلب خطة Pro. تأكد من تفعيل Cron في: Vercel ← Settings ← **Cron Jobs**.
 
 ## استكشاف الأخطاء الشائعة
 - `/api/health` يعطي 404: اضبط توجيه المسارات في `vercel.json` أو غيّر نقطة الدخول؛ الحل الأكيد هو النشر واختبار المسار فعلياً.
