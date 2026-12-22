@@ -25,11 +25,16 @@ npm run dev    # ثم افتح http://localhost:4000/api/health
 1. ارفع المجلد إلى مستودع **Git جديد**.
 2. في Vercel Dashboard ← **Add New Project** ← استورد المستودع الجديد (وليس القديم).
 3. Framework Preset: **Other** (أو Node.js). Build: `npm install`.
-4. ضع كل متغيرات البيئة:
+4. ضع متغيرات البيئة التالية (أنشئ `API_AUTH_TOKEN` و`CRON_SECRET` بقيمتين عشوائيتين مختلفتين):
    `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_BUSINESS_ACCOUNT_ID`,
-   `WEBHOOK_VERIFY_TOKEN`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`,
+   `WEBHOOK_VERIFY_TOKEN`, `META_APP_SECRET`, `API_AUTH_TOKEN`, `CRON_SECRET`,
+   `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`,
    `ENCRYPTION_KEY`, `MSG_PER_MINUTE`, `AUTO_STOP_FAIL_RATE`, `DEFAULT_COUNTRY_CODE`
 5. **Deploy** — ستحصل على رابط مثل `https://project.vercel.app`.
+
+كل مسارات `/api/*` تتطلب ترويسة `Authorization: Bearer <API_AUTH_TOKEN>` باستثناء `GET /api/health`.
+نقطة `/api/cron` تتطلب `CRON_SECRET` (يرسله Vercel تلقائياً مع Cron)، وPOST `/webhook` يتحقق من توقيع Meta باستخدام `META_APP_SECRET`.
+لا تضع `API_AUTH_TOKEN` في كود الواجهة أو المتصفح؛ استدعِ الـ API من خادم موثوق.
 
 ### 4) تحقق من نقطة الصحة
 افتح `https://project.vercel.app/api/health` ← يجب أن ترى `{"ok":true}`.

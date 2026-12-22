@@ -17,6 +17,7 @@ curl http://localhost:4000/api/health
 - ادفع المشروع إلى مستودع Git.
 - أنشئ خدمة Web من هذا المستودع (Build: `npm install`, Start: `npm start`).
 - أضف متغيرات البيئة من `.env` في لوحة المنصة (Port = 4000).
+- عيّن `API_AUTH_TOKEN` و`CRON_SECRET` كقيمتين عشوائيتين مختلفتين، و`META_APP_SECRET` من إعدادات تطبيق Meta.
 - أضف **MySQL مجاني/مدار** على نفس المنصة واملأ `DB_*` بقيمه، ثم نفّذ `npm run migrate` (أو نفّذ `schema.sql` يدوياً على قاعدة البيانات).
 
 ### 2) سيرفر خاص (VPS — DigitalOcean / Hetzner / أي host)
@@ -60,6 +61,7 @@ docker run -d -p 4000:4000 --env-file .env whatsapp-crm
 ```bash
 # من الملقم/محلياً:
 curl -X POST https://yourdomain.com/api/send \
+  -H "Authorization: Bearer $API_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"to":"+201234567890","text":"مرحباً، هذا اختبار من الخادم"}'
 ```
@@ -74,5 +76,6 @@ curl -X POST https://yourdomain.com/api/send \
 ## ملاحظات أمان
 - HTTPS إلزامي لميتا.
 - لا ترفع `.env` إلى Git (مستثنى في `.gitignore`).
-- حصر وصول `/api` بجلسات المستخدمين (حدد صلاحيات Admin/Supervisor/Agent في طبقة المصادقة قبل الإطلاق العام).
+- جميع `/api/*` تتطلب `API_AUTH_TOKEN`، عدا `GET /api/health`. لا تكشف الرمز داخل كود المتصفح.
+- Webhook POST يتحقق من توقيع Meta عبر `META_APP_SECRET`، وجدولة Vercel تتطلب `CRON_SECRET`.
 - راقب `/api/logs/webhook` عند ظهور أخطاء حفظ ميتا.

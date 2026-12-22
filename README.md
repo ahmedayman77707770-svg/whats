@@ -10,7 +10,8 @@
 - Node.js **18 أو أحدث** (يستخدم `fetch` المدمج).
 - MySQL 8+ وقاعدة بيانات فارغة (مثلاً `whatsapp_crm`).
 - حساب أعمال + **WhatsApp Cloud API** مفعّل من Meta (Graph API).
-  - تحتاجه: `Phone Number ID`, `Business Account ID (WABA ID)`, `Access Token`, ورمز Verify Token تختاره أنت.
+  - تحتاجه: `Phone Number ID`, `Business Account ID (WABA ID)`, `Access Token`, `App Secret`، ورمز Verify Token تختاره أنت.
+- رموز عشوائية طويلة وفريدة لـ `API_AUTH_TOKEN` و`CRON_SECRET`.
 
 ## 2) التثبيت
 ```bash
@@ -41,6 +42,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 3. `Verify Token`: نفس القيمة التي وضعتها في `.env` كـ `WEBHOOK_VERIFY_TOKEN`.
 4. فعّل الحقول: `messages` و `message_template_status_update`.
 5. اضغط "Verify and Save". سيتحقق السيرفر تلقائياً من الرمز ويرد بالـ challenge.
+6. اضبط `META_APP_SECRET` من إعدادات تطبيق Meta؛ يتم التحقق من توقيع كل طلب POST.
 
 ## 4) جِد نقطة النهاية (Endpoints)
 | الطريقة | المسار | الوصف |
@@ -77,5 +79,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ## 7) ملاحظات للنشر
 - استخدم HTTPS (عبر استضافة/Proxy مثل Nginx + Certbot أو منصات مثل Render/Railway).
 - لا تحتفظ بمفاتيح ميتا في الكود؛ كلها في `.env` الذي استُثني من git.
+- تتطلب جميع مسارات `/api/*` ترويسة `Authorization: Bearer <API_AUTH_TOKEN>` باستثناء `GET /api/health`. لا تضع الرمز في كود المتصفح.
+- يتطلب `/api/cron` ترويسة `CRON_SECRET`، وWebhook POST توقيع Meta صالحاً.
 - للتهيئة الموزعة لعدة عمليات استبدل الطابور الداخلي بـ **BullMQ/Redis**.
 - افحص `/api/logs/webhook` عند ظهور أخطاء من ميتا (كود الخطأ وسببه).
