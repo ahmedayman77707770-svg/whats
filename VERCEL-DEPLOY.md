@@ -23,8 +23,8 @@ npm run dev    # ثم افتح http://localhost:4000/api/health
 
 ### 3) الرفع على Vercel
 1. ارفع المجلد إلى مستودع **Git جديد**.
-2. في Vercel Dashboard ← **Add New Project** ← استورد المستودع الجديد (وليس القديم).
-3. Framework Preset: **Other** (أو Node.js). Build: `npm install`.
+2. في Vercel Dashboard ← **Add New Project** ← استورد مستودع `whats` كمشروع مستقل.
+3. Framework Preset: **Other**. اترك Build Command وOutput Directory على الإعدادات الافتراضية؛ سيُثبّت Vercel الحزم من `package-lock.json`.
 4. ضع متغيرات البيئة التالية (أنشئ `API_AUTH_TOKEN` و`CRON_SECRET` بقيمتين عشوائيتين مختلفتين):
    `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_BUSINESS_ACCOUNT_ID`,
    `WEBHOOK_VERIFY_TOKEN`, `META_APP_SECRET`, `API_AUTH_TOKEN`, `CRON_SECRET`,
